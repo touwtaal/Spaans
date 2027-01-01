@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spaans grammatica trainer • Wederkerend en -zco</title>
+<style>
+:root{--bg:#f5f7ef;--ink:#1a302a;--green:#23684d;--lime:#d8ef95;--muted:#58675f;--line:#d9e3d5;--white:#fff;--red:#a42f32;--gold:#f7eab1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}header{background:linear-gradient(120deg,#164d3e,#327858);color:#fff;padding:28px max(20px,calc((100vw - 1100px)/2)) 24px}header h1{margin:0 0 4px;font-size:clamp(28px,4vw,43px)}header p{margin:0;color:#e3f4e6}.shell{max-width:1100px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.side,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 20px #163a2510}.side{padding:14px;height:max-content;position:sticky;top:12px}.navbtn{width:100%;background:transparent;border:0;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;color:var(--ink);font-size:15px;margin:2px 0}.navbtn.active,.navbtn:hover{background:#e4f1d9}.panel{padding:24px;min-height:590px}.eyebrow{text-transform:uppercase;color:var(--green);font-weight:800;letter-spacing:.09em;font-size:12px}h2{font-size:27px;margin:5px 0 12px}h3{margin:24px 0 10px}p{margin:9px 0 14px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:99px;background:#e7f2d8;padding:4px 10px;font-size:13px;font-weight:750;margin:3px 4px 3px 0}.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 17px;cursor:pointer;font-size:15px;font-weight:750;margin:6px 7px 6px 0}.btn:disabled{opacity:.48;cursor:not-allowed}.btn.secondary{background:#edf3e9;color:var(--ink)}.btn.outline{background:#fff;border:1px solid var(--green);color:var(--green)}.card{background:#f8faf5;border:1px solid var(--line);padding:15px 17px;border-radius:12px;margin:12px 0}.note{background:#f2f6d9;border-left:4px solid #92ad3c;padding:12px 15px;border-radius:7px;margin:16px 0}.alert{background:#ffeded;border-left:4px solid #d76467;padding:12px 15px;border-radius:7px;margin:14px 0}.success{background:#e6f6e9;border-left:4px solid #3b9157;padding:12px 15px;border-radius:7px;margin:14px 0}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{padding:9px 11px;border-bottom:1px solid #dce7d9;text-align:left}th{background:#ebf3e4}.responsive{overflow-x:auto}.option{width:100%;display:block;text-align:left;padding:12px 14px;border:1px solid #cddccc;border-radius:10px;background:#fff;margin:8px 0;cursor:pointer;font-size:16px;color:var(--ink)}.option:hover:not(:disabled){background:#f0f6e9}.option.selected{border:2px solid #207356;background:#eff9ed}.option:disabled{cursor:default}.option.correct{border-color:#338051;background:#e6f6e9}.option.incorrect{border-color:#b34f52;background:#ffeded}.answer{width:100%;max-width:540px;border:2px solid #a6b9a8;border-radius:10px;padding:12px 14px;font-size:17px}input:focus{outline:3px solid #d8ef95}.question{font-size:20px;font-weight:750;margin:15px 0 8px}.progress{height:11px;background:#e3ebe0;border-radius:99px;overflow:hidden;margin:10px 0 14px}.progress>div{background:#48895e;height:100%;transition:width .2s}.flex{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.stat{display:inline-block;margin:0 10px 10px 0}.mini{font-size:13px;color:var(--muted)}.unit{border:1px solid var(--line);padding:12px;border-radius:12px;margin:8px 0}.unit strong{display:block}kbd{background:#edf3e9;border-radius:4px;padding:2px 5px}.hidden{display:none!important}footer{text-align:center;color:#68756c;padding:22px}.menuHead{font-weight:800;margin:5px 10px 8px}.focuslink{color:#155a43;text-decoration:underline;cursor:pointer}ul{padding-left:22px}@media(max-width:760px){.shell{display:block;margin:12px auto;padding:0 12px}.side{position:static;margin-bottom:12px}.panel{padding:18px;min-height:540px}.navlist{display:grid;grid-template-columns:1fr 1fr;gap:3px}.navbtn{font-size:13px;padding:9px 8px}header{padding:23px 17px}.question{font-size:18px}}
+</style>
+</head><body>
+<header><div class="eyebrow" style="color:#cfe8b1">Spaans • toetsvoorbereiding</div><h1>¡Vamos! Grammatica trainer</h1><p>Wederkerende werkwoorden, presente perfecto en -zco. Leer, oefen, herhaal en toets jezelf.</p></header>
+<div class="shell"><aside class="side"><div class="menuHead">Jouw leerroute</div><div class="navlist" id="nav"></div><hr style="border:0;border-top:1px solid #e0e7df"><div id="sideStats" class="mini"></div></aside><main class="panel" id="main" aria-live="polite"></main></div><footer>Werkt offline • resultaten blijven op dit apparaat bewaard • geen account nodig</footer>
+<script>
+'use strict';
+
+const PEOPLE=['yo','tú','él / ella / usted','nosotros/as','vosotros/as','ellos / ellas / ustedes'];
+const PRON=['me','te','se','nos','os','se'];
+const VERBS={
+presentarse:{nl:'zich voorstellen',forms:['presento','presentas','presenta','presentamos','presentáis','presentan'],part:'presentado',rule:'regelmatig -ar'},
+llamarse:{nl:'heten / zich noemen',forms:['llamo','llamas','llama','llamamos','llamáis','llaman'],part:'llamado',rule:'regelmatig -ar'},
+levantarse:{nl:'opstaan',forms:['levanto','levantas','levanta','levantamos','levantáis','levantan'],part:'levantado',rule:'regelmatig -ar'},
+ducharse:{nl:'douchen',forms:['ducho','duchas','ducha','duchamos','ducháis','duchan'],part:'duchado',rule:'regelmatig -ar'},
+despertarse:{nl:'wakker worden',forms:['despierto','despiertas','despierta','despertamos','despertáis','despiertan'],part:'despertado',rule:'e → ie (niet bij nosotros/vosotros)'},
+acostarse:{nl:'naar bed gaan',forms:['acuesto','acuestas','acuesta','acostamos','acostáis','acuestan'],part:'acostado',rule:'o → ue (niet bij nosotros/vosotros)'},
+vestirse:{nl:'zich aankleden',forms:['visto','vistes','viste','vestimos','vestís','visten'],part:'vestido',rule:'e → i (niet bij nosotros/vosotros)'},
+divertirse:{nl:'zich vermaken',forms:['divierto','diviertes','divierte','divertimos','divertís','divierten'],part:'divertido',rule:'e → ie (niet bij nosotros/vosotros)'},
+irse:{nl:'weggaan',forms:['voy','vas','va','vamos','vais','van'],part:'ido',rule:'onregelmatig ir'},
+ponerse:{nl:'aantrekken (kleding)',forms:['pongo','pones','pone','ponemos','ponéis','ponen'],part:'puesto',rule:'onregelmatig ponerse'}
+};
+const HABER=['he','has','ha','hemos','habéis','han'];
+const ZCO={
+ofrecer:{nl:'aanbieden',forms:['ofrezco','ofreces','ofrece','ofrecemos','ofrecéis','ofrecen']},
+conocer:{nl:'kennen',forms:['conozco','conoces','conoce','conocemos','conocéis','conocen']},
+conducir:{nl:'besturen',forms:['conduzco','conduces','conduce','conducimos','conducís','conducen']},
+aparecer:{nl:'verschijnen',forms:['aparezco','apareces','aparece','aparecemos','aparecéis','aparecen']},
+agradecer:{nl:'dankbaar zijn / bedanken',forms:['agradezco','agradeces','agradece','agradecemos','agradecéis','agradecen']},
+obedecer:{nl:'gehoorzamen',forms:['obedezco','obedeces','obedece','obedecemos','obedecéis','obedecen']},
+reconocer:{nl:'herkennen',forms:['reconozco','reconoces','reconoce','reconocemos','reconocéis','reconocen']},
+traducir:{nl:'vertalen',forms:['traduzco','traduces','traduce','traducimos','traducís','traducen']},
+introducir:{nl:'introduceren',forms:['introduzco','introduces','introduce','introducimos','introducís','introducen']},
+producir:{nl:'produceren',forms:['produzco','produces','produce','producimos','producís','producen']}
+};
+const NAV=[['home','Start'],['reflex','1. Wederkerend'],['stems','2. Klinkerwisseling'],['perfect','3. Presente perfecto'],['zco','4. -zco-werkwoorden'],['mix','5. Mix & toepassen'],['exam','6. Proeftoets'],['weak','7. Mijn fouten']];
+let state={page:'home',mode:null,queue:[],index:0,selected:null,submitted:false,answer:'',results:[],exam:false};
+let saved;try{saved=JSON.parse(localStorage.getItem('spanish-reflexivos-zco-v1')||'{}')}catch(e){saved={}}
+if(!saved.history)saved.history=[];if(!saved.mastery)saved.mastery={};if(!saved.exams)saved.exams=[];
+function store(){try{localStorage.setItem('spanish-reflexivos-zco-v1',JSON.stringify(saved))}catch(e){}}
+function el(s){return document.getElementById(s)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[x]))}
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function mk(id,section,prompt,answer,why,options){return {id,section,prompt,answer,why,options:options||null}}
+const banks={reflex:[],stems:[],perfect:[],zco:[],mix:[]};
+function add(section,id,prompt,answer,why,options){banks[section].push(mk(id,section,prompt,answer,why,options))}
+function refForm(verb,i){return PRON[i]+' '+VERBS[verb].forms[i]}
+function perfForm(verb,i){return PRON[i]+' '+HABER[i]+' '+VERBS[verb].part}
+function table(verbs,tense='present'){return '<div class="responsive"><table><tr><th>Persoon</th>'+verbs.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+PEOPLE.map((p,i)=>'<tr><td>'+p+'</td>'+verbs.map(v=>'<td>'+ (tense==='present'?refForm(v,i):perfForm(v,i))+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+for(const v of ['presentarse','llamarse','levantarse','ducharse','irse','ponerse'])VERBS[v].forms.forEach((f,i)=>add('reflex','r-'+v+'-'+i,'Vervoeg <b>'+v+'</b> ('+VERBS[v].nl+') in de presente voor <b>'+PEOPLE[i]+'</b>. Schrijf voornaamwoord + werkwoord.',refForm(v,i),'Gebruik '+PRON[i]+' vóór de persoonsvorm. '+v+': '+VERBS[v].rule+'.'));
+for(const v of ['despertarse','acostarse','vestirse','divertirse'])VERBS[v].forms.forEach((f,i)=>add('stems','s-'+v+'-'+i,'Vervoeg <b>'+v+'</b> ('+VERBS[v].nl+') voor <b>'+PEOPLE[i]+'</b>. Schrijf de volledige wederkerende vorm.',refForm(v,i),'Wederkerend voornaamwoord: '+PRON[i]+'. '+VERBS[v].rule+'.'));
+for(const v of ['presentarse','llamarse','levantarse','ducharse','despertarse','acostarse','vestirse','divertirse'])VERBS[v].forms.forEach((f,i)=>add('perfect','p-'+v+'-'+i,'Maak de <b>presente perfecto</b> van <b>'+v+'</b> voor <b>'+PEOPLE[i]+'</b>. Schrijf alle drie onderdelen.',perfForm(v,i),PRON[i]+' + '+HABER[i]+' + '+VERBS[v].part+'. Het voornaamwoord staat vóór haber.'));
+for(const v of Object.keys(ZCO))ZCO[v].forms.forEach((f,i)=>add('zco','z-'+v+'-'+i,'Vervoeg <b>'+v+'</b> ('+ZCO[v].nl+') in de presente voor <b>'+PEOPLE[i]+'</b>.',f,(i===0?'Let op: alleen de ik-vorm krijgt -zco: ':'Andere personen volgen de gewone uitgang: ')+ZCO[v].forms.join(' · ')+'.'));
+[
+['Ik stel me voor.','me presento','presentarse: me + presento.'],
+['Hoe heet je?','¿Cómo te llamas?','tú: te llamas.'],
+['Ik heet Sophie.','me llamo Sophie','llamarse: me llamo.'],
+['Ik sta om zeven uur op.','me levanto a las siete','levantarse: me levanto.'],
+['Ik ga om tien uur naar bed.','me acuesto a las diez','acostarse: me acuesto.'],
+['Wij gaan vroeg naar bed.','nos acostamos temprano','nosotros: geen o → ue.'],
+['Zij kleedt zich snel aan.','se viste rápido','vestirse: e → i bij ella.'],
+['Wij kleden ons aan.','nos vestimos','nosotros: geen e → i.'],
+['Jij hebt veel plezier.','te diviertes mucho','divertirse: e → ie bij tú.'],
+['Zij vermaken zich.','se divierten','divertirse: e → ie bij ellos.'],
+['Ik ga om acht uur weg.','me voy a las ocho','irse: me voy.'],
+['Ik heb me voorgesteld.','me he presentado','presente perfecto: me + he + presentado.']
+].forEach((a,i)=>add('mix','translate-'+i,'Vertaal naar Spaans (het onderwerp mag je weglaten): <br><em>'+a[0]+'</em>',a[1],a[2]));
+const placements=[
+['Ik ga opstaan. (voy + levantarme)','voy a levantarme','Bij voy a + infinitief mag het voornaamwoord achter aan de infinitief vast.'],
+['Ik ga me voorstellen. (voy + presentarme)','voy a presentarme','Bij voy a + infinitief schrijf je presentarme aan elkaar.'],
+['Ik ga naar bed. (voy + acostarme)','voy a acostarme','Het voornaamwoord me komt achteraan de infinitief.'],
+['Wij gaan ons aankleden. (vamos + vestirnos)','vamos a vestirnos','Vestir + nos: vestirnos.']
+];placements.forEach((x,i)=>add('reflex','placement-'+i,'Vertaal met <b>ir a + infinitief</b>:<br><em>'+x[0]+'</em>',x[1],x[2]));
+const choose=[
+['Welk voornaamwoord past bij tú?','te',['me','te','se','nos'],'tú → te.'],
+['Welk voornaamwoord past bij vosotros?','os',['se','nos','os','te'],'vosotros → os.'],
+['Welk voornaamwoord past bij nosotros?','nos',['me','nos','os','se'],'nosotros → nos.'],
+['Waar staat het wederkerend voornaamwoord bij een vervoegd werkwoord?','vóór de persoonsvorm',['vóór de persoonsvorm','altijd achter de persoonsvorm','na het onderwerp verplicht'],'Me presento.'],
+['Welk deel staat in me he presentado tussen me en presentado?','he',['me','he','presento'],'me + he + presentado.'],
+['Welke personen behouden bij acostarse de o in de stam?','nosotros en vosotros',['yo en tú','nosotros en vosotros','él en ellos'],'nos acostamos / os acostáis.'],
+['Welke personen behouden bij divertirse de e in de stam?','nosotros en vosotros',['nosotros en vosotros','yo en tú','él en ellos'],'nos divertimos / os divertís.'],
+['Bij welke persoon veranderen conocer en conducir naar -zco?','yo',['yo','tú','ellos'],'conozco, conduzco.']
+];choose.forEach((x,i)=>add(i<4?'reflex':i===4?'perfect':i<7?'stems':'zco','rule-'+i,x[0],x[1],x[3],x[2]));
+[
+['Yo ___ llamo Marta.','me','yo → me.'],
+['¿A qué hora ___ levantas?','te','tú → te.'],
+['Ellas ___ acuestan temprano.','se','ellas → se.'],
+['Nosotros ___ vestimos después de clase.','nos','nosotros → nos.'],
+['Vosotros ___ presentáis.','os','vosotros → os.'],
+['Ella ___ despierta temprano.','se','ella → se.'],
+['Me ___ a las ocho. (ir)','voy','irse: me voy.'],
+['Yo ___ pongo una camiseta.','me','ponerse: me pongo.'],
+['¿Tú ___ duchas por la mañana?','te','ducharse: te duchas.'],
+['Me he ___. (presentarse)','presentado','El participio es presentado.'],
+['Ellos se han ___. (levantar)','levantado','-ar → -ado.'],
+['Nos hemos ___. (vestir)','vestido','-ir → -ido.']
+].forEach((x,i)=>add(i>=9?'perfect':'mix','cloze-'+i,'Vul het ontbrekende woord in:<br><em>'+x[0]+'</em>',x[1],x[2]));
+const SECTIONS=['reflex','stems','perfect','zco','mix'];
+const label={reflex:'Wederkerende werkwoorden',stems:'Wederkerend + klinkerwisseling',perfect:'Presente perfecto',zco:'Werkwoorden met -zco',mix:'Mix en toepassen'};
+
+
+function hero(){return '<div class="eyebrow">Welkom</div><h2>Van uitleg naar toetszekerheid</h2><p>Dit is <b>module 2</b>: wederkerende werkwoorden, klinkerwisseling, presente perfecto en werkwoorden met <b>-zco</b>. De oefeningen van module 1 blijven apart.</p><div class="note"><b>Werkwijze:</b> lees de uitleg, oefen elk onderwerp en herhaal je fouten. Sluit af met een gemengde proeftoets.</div><div class="card"><h3>De complete leerroute</h3><div class="unit"><strong>1. Wederkerende werkwoorden</strong> me, te, se, nos, os, se; gewone vervoegingen, betekenis en plaatsing bij een infinitief.</div><div class="unit"><strong>2. Klinkerwisseling</strong> despertarse (e → ie), acostarse (o → ue), vestirse (e → i), divertirse (e → ie).</div><div class="unit"><strong>3. Presente perfecto</strong> me he presentado, te has presentado, se ha presentado enzovoort; ook andere wederkerende werkwoorden.</div><div class="unit"><strong>4. -zco-werkwoorden</strong> ofrecer, conocer, conducir, aparecer, agradecer, obedecer, reconocer, traducir, introducir en producir; alle zes personen.</div><div class="unit"><strong>5. Mix en toepassen</strong> zinnen en vertalingen op basis van de aangeleverde leerstof.</div><div class="unit"><strong>6. Proeftoets</strong> 30 willekeurige vragen met uitleg en verbetertips achteraf.</div></div><a class="btn secondary" href="./index.html" style="text-decoration:none;display:inline-block">← Naar module 1</a><button class="btn" data-to="reflex">Start onderdeel 1 →</button>'}
+function lesson(section){
+if(section==='reflex')return '<p>Een wederkerend werkwoord heeft een voornaamwoord: <b>me, te, se, nos, os, se</b>. Het voornaamwoord staat gewoonlijk <b>vóór de persoonsvorm</b>.</p>'+table(['presentarse','llamarse','levantarse'])+'<div class="note"><b>Ook leren:</b> despertarse (wakker worden), acostarse (naar bed gaan), ducharse (douchen), irse (weggaan) en ponerse (kleding aantrekken). Sommige Spaanse werkwoorden zijn wederkerend terwijl de Nederlandse vertaling dat niet is.</div><p><b>Infinitief:</b> Voy a levantar<b>me</b> (ik ga opstaan), voy a acostar<b>me</b> (ik ga naar bed). Bij een infinitief kun je het voornaamwoord eraan vastschrijven. In deze module oefen je die woordvolgorde.</p>';
+if(section==='stems')return '<p>Ook wederkerende werkwoorden kunnen een <b>klinkerwisseling</b> hebben. Bij <b>nosotros</b> en <b>vosotros</b> treedt die wisseling in de presente niet op.</p><div class="responsive"><table><tr><th>Werkwoord</th><th>Betekenis</th><th>Wisseling</th><th>Yo</th></tr>'+['despertarse','acostarse','vestirse','divertirse'].map(v=>'<tr><td>'+v+'</td><td>'+VERBS[v].nl+'</td><td>'+VERBS[v].rule+'</td><td>'+refForm(v,0)+'</td></tr>').join('')+'</table></div>'+table(['acostarse','vestirse','divertirse'])+'<div class="note">Vergelijk: me <b>acuesto</b> / nos <b>acostamos</b>; me <b>visto</b> / nos <b>vestimos</b>; me <b>divierto</b> / nos <b>divertimos</b>.</div>';
+if(section==='perfect')return '<p>De <b>presente perfecto</b> van een wederkerend werkwoord bestaat uit <b>wederkerend voornaamwoord + haber + voltooid deelwoord</b>. Bij presentarse: me he presentado.</p>'+table(['presentarse'], 'perfect')+'<div class="note"><b>Volgorde:</b> me / te / se / nos / os / se + he / has / ha / hemos / habéis / han + deelwoord. De regelmatige deelwoorden in deze oefeningen eindigen op <b>-ado</b> (-ar) of <b>-ido</b> (-er / -ir).</div><p>Voorbeeld: <b>Me he presentado.</b> — Ik heb me voorgesteld. Ook de andere in de foto's genoemde wederkerende werkwoorden oefen je in deze constructie.</p>';
+if(section==='zco')return '<p>Bij de gegeven werkwoorden op <b>-ecer, -ocer en -ucir</b> verandert in de <b>yo-vorm</b> de <b>c in zc</b>: ofrezco, conozco, conduzco. De andere vijf personen krijgen de gewone uitgang.</p><div class="responsive"><table><tr><th>Persoon</th><th>ofrecer</th><th>conocer</th><th>conducir</th></tr>'+PEOPLE.map((p,i)=>'<tr><td>'+p+'</td>'+['ofrecer','conocer','conducir'].map(v=>'<td>'+ZCO[v].forms[i]+'</td>').join('')+'</tr>').join('')+'</table></div><div class="note">De andere woorden uit je lesboek: <b>aparecer, agradecer, obedecer, reconocer, traducir, introducir en producir.</b> In de oefeningen komen van alle tien woorden alle zes de persoonsvormen aan bod.</div>';
+return '<p>Je krijgt korte vertalingen, invulzinnen en grammaticale keuzes. Let goed op de juiste persoon, het wederkerend voornaamwoord, klinkerwisseling en de plaats van het voornaamwoord.</p><div class="note">Toetsstrategie: 1. Herken het hele werkwoord. 2. Kies het juiste voornaamwoord. 3. Vervoeg. 4. Controleer klinkerwisseling of -zco. 5. Bij de presente perfecto: gebruik haber + deelwoord.</div>';
+}
+
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}function nav(){el('nav').innerHTML=NAV.map(([id,n])=>'<button class="navbtn '+(state.page===id?'active':'')+'" data-page="'+id+'">'+n+'</button>').join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));const hist=saved.history;el('sideStats').innerHTML='<b>Voortgang</b><br>'+hist.length+' antwoorden gecontroleerd<br>'+ (hist.length?Math.round(hist.filter(x=>x.ok).length/hist.length*100):0)+'% ooit goed beantwoord<br>'+saved.exams.length+' proeftoets(en) afgerond'}
+function go(page){state.page=page;state.mode=null;state.queue=[];state.results=[];state.index=0;state.submitted=false;
+nav();render();
+</script></body></html>
